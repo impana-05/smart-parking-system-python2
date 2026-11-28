@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Parking Slots - PARKSMART{% endblock %}
+{% block header %}Parking Slots{% endblock %}
+
+{% block content %}
+<div class="slots-container">
+    <div class="slots-grid">
+        {% for slot in slots %}
+        <div class="slot-card {% if slot['status'] == 'FREE' %}slot-free{% else %}slot-occupied{% endif %}">
+            <div class="slot-number">{{ slot['slot_number'] }}</div>
+            <div class="slot-type">{{ slot['vehicle_type'].upper() }}</div>
+            <div class="slot-status">{{ slot['status'] }}</div>
+            {% if slot['vehicle_number'] %}
+            <div class="slot-vehicle">{{ slot['vehicle_number'] }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="slots-table-section">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Slot Number</th>
+                    <th>Vehicle Type</th>
+                    <th>Status</th>
+                    <th>Vehicle Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for slot in slots %}
+                <tr>
+                    <td>{{ slot['slot_number'] }}</td>
+                    <td>{{ slot['vehicle_type'].upper() }}</td>
+                    <td>
+                        <span class="status-badge {% if slot['status'] == 'FREE' %}badge-free{% else %}badge-occupied{% endif %}">
+                            {{ slot['status'] }}
+                        </span>
+                    </td>
+                    <td>{{ slot['vehicle_number'] or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

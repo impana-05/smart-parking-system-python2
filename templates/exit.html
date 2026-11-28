@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Vehicle Exit - PARKSMART{% endblock %}
+{% block header %}Exit Vehicle{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    
+    {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+    {% endif %}
+    
+    {% if not show_calculation and not show_charges %}
+    <form method="POST" class="form">
+        <input type="hidden" name="action" value="calculate">
+        
+        <div class="form-group">
+            <label for="vehicle_number">Vehicle Registration Number</label>
+            <input type="text" id="vehicle_number" name="vehicle_number" required 
+                   placeholder="e.g., DL01AB1234" class="input-field">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Find Vehicle</button>
+    </form>
+    {% endif %}
+    
+    {% if show_calculation %}
+    <form method="POST" class="form">
+        <input type="hidden" name="action" value="get_charges">
+        <input type="hidden" name="vehicle_number" value="{{ vehicle_number }}">
+        
+        <div class="form-group">
+            <label>Vehicle Number</label>
+            <div class="input-field-static">{{ vehicle_number }}</div>
+        </div>
+        
+        <div class="form-group">
+            <label>Vehicle Type</label>
+            <div class="input-field-static">{{ vehicle['vehicle_type'].upper() }}</div>
+        </div>
+        
+        <div class="form-group">
+            <label>Slot Number</label>
+            <div class="input-field-static">{{ vehicle['slot_number'] }}</div>
+        </div>
+        
+        <div class="form-group">
+            <label>Entry Time</label>
+            <div class="input-field-static">{{ entry_time }}</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="exit_time">Exit Time</label>
+            <input type="datetime-local" id="exit_time" name="exit_time" required class="input-field"
+                   value="{{ current_exit_time.replace(' ', 'T') if current_exit_time else '' }}">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Calculate Charges</button>
+    </form>
+    {% endif %}
+    
+    {% if show_charges %}
+    <div class="charge-summary">
+        <div class="summary-row">
+            <span>Vehicle Number:</span>
+            <strong>{{ vehicle_number }}</strong>
+        </div>
+        <div class="summary-row">
+            <span>Vehicle Type:</span>
+            <strong>{{ vehicle['vehicle_type'].upper() }}</strong>
+        </div>
+        <div class="summary-row">
+            <span>Slot Number:</span>
+            <strong>{{ vehicle['slot_number'] }}</strong>
+        </div>
+        <div class="summary-row">
+            <span>Entry Time:</span>
+            <strong>{{ entry_time }}</strong>
+        </div>
+        <div class="summary-row">
+            <span>Exit Time:</span>
+            <strong>{{ exit_time }}</strong>
+        </div>
+        <div class="summary-row">
+            <span>Duration:</span>
+            <strong>{{ duration }}</strong>
+        </div>
+        <div class="summary-row" style="border-top: 2px solid #00d4ff; padding-top: 10px; margin-top: 10px;">
+            <span style="font-size: 1.2em;">Parking Charge:</span>
+            <strong style="font-size: 1.5em; color: #00d4ff;">Rs. {{ charge }}</strong>
+        </div>
+    </div>
+    
+    <form method="POST" class="form">
+        <input type="hidden" name="action" value="confirm_exit">
+        <input type="hidden" name="vehicle_number" value="{{ vehicle_number }}">
+        <input type="hidden" name="exit_time" value="{{ exit_time }}">
+        
+        <button type="submit" class="btn btn-primary">Confirm Exit</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

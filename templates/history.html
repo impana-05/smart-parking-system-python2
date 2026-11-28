@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Parking History - PARKSMART{% endblock %}
+{% block header %}Parking History{% endblock %}
+
+{% block content %}
+<div class="history-container">
+    {% if records %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Vehicle Number</th>
+                <th>Vehicle Type</th>
+                <th>Slot</th>
+                <th>Entry Time</th>
+                <th>Exit Time</th>
+                <th>Duration</th>
+                <th>Charge (Rs.)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record['vehicle_number'] }}</td>
+                <td>{{ record['vehicle_type'].upper() }}</td>
+                <td>{{ record['slot_number'] }}</td>
+                <td>{{ record['entry_time'] }}</td>
+                <td>{{ record['exit_time'] }}</td>
+                <td>{{ record['duration'] }}</td>
+                <td><strong>{{ record['charge'] }}</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <p>No parking history available</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

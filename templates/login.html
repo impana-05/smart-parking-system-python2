@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARKSMART - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+    <div class="animated-bg">
+        <div class="vehicle car">🚗</div>
+        <div class="vehicle bike">🏍️</div>
+        <div class="vehicle car">🚗</div>
+        <div class="vehicle bike">🏍️</div>
+    </div>
+    
+    <div class="login-container">
+        <div class="login-box">
+            <h1 class="login-title">PARKSMART</h1>
+            <p class="login-tagline">Smart Parking. Simple Management.</p>
+            
+            {% if error %}
+                <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+            
+            <form method="POST" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required class="input-field">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required class="input-field">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            
+            <div class="login-info">
+                <p><strong>Demo Credentials:</strong></p>
+                <p>Attendant: attendant / attendant123</p>
+                <p>Manager: manager / manager123</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

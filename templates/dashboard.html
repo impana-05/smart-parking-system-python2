@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Attendant Dashboard - PARKSMART{% endblock %}
+{% block header %}Attendant Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🅿️</div>
+            <div class="stat-content">
+                <div class="stat-value">{{ stats.total_slots }}</div>
+                <div class="stat-label">Total Slots</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+                <div class="stat-value">{{ stats.free_slots }}</div>
+                <div class="stat-label">Free Slots</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">❌</div>
+            <div class="stat-content">
+                <div class="stat-value">{{ stats.occupied_slots }}</div>
+                <div class="stat-label">Occupied Slots</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">🚗</div>
+            <div class="stat-content">
+                <div class="stat-value">{{ stats.parked_vehicles }}</div>
+                <div class="stat-label">Parked Vehicles</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🚙</div>
+            <div class="stat-content">
+                <div class="stat-value">{{ stats.free_cars }}/{{ stats.total_cars }}</div>
+                <div class="stat-label">Car Availability</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">🏍️</div>
+            <div class="stat-content">
+                <div class="stat-value">{{ stats.free_bikes }}/{{ stats.total_bikes }}</div>
+                <div class="stat-label">Bike Availability</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-content">
+                <div class="stat-value">{{ stats.occupancy_percent }}%</div>
+                <div class="stat-label">Occupancy</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="actions-grid">
+        <a href="{{ url_for('entry') }}" class="action-btn">
+            <div class="action-icon">➕</div>
+            <div class="action-label">Park Vehicle</div>
+        </a>
+        <a href="{{ url_for('exit_page') }}" class="action-btn">
+            <div class="action-icon">➖</div>
+            <div class="action-label">Exit Vehicle</div>
+        </a>
+        <a href="{{ url_for('slots') }}" class="action-btn">
+            <div class="action-icon">🅿️</div>
+            <div class="action-label">View Slots</div>
+        </a>
+        <a href="{{ url_for('history') }}" class="action-btn">
+            <div class="action-icon">📋</div>
+            <div class="action-label">Parking History</div>
+        </a>
+    </div>
+    
+    {% if recent_entries %}
+    <div class="recent-section">
+        <h3>Recent Parking Entries</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Vehicle Number</th>
+                    <th>Type</th>
+                    <th>Slot</th>
+                    <th>Entry Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in recent_entries %}
+                <tr>
+                    <td>{{ entry['vehicle_number'] }}</td>
+                    <td>{{ entry['vehicle_type'].upper() }}</td>
+                    <td>{{ entry['slot_number'] }}</td>
+                    <td>{{ entry['entry_time'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

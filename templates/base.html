@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PARKSMART{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">PARKSMART</h1>
+                <p class="tagline">Smart Parking. Simple Management.</p>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-name">{{ session.get('username') }}</div>
+                <div class="user-role">{{ session.get('role').title() }}</div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                {% if session.get('role') == 'attendant' %}
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">📊 Dashboard</a>
+                    <a href="{{ url_for('slots') }}" class="nav-link">🅿️ Parking Slots</a>
+                    <a href="{{ url_for('entry') }}" class="nav-link">➕ Vehicle Entry</a>
+                    <a href="{{ url_for('exit_page') }}" class="nav-link">➖ Vehicle Exit</a>
+                    <a href="{{ url_for('history') }}" class="nav-link">📋 Parking History</a>
+                {% elif session.get('role') == 'manager' %}
+                    <a href="{{ url_for('manager_dashboard') }}" class="nav-link">📊 Manager Dashboard</a>
+                    <a href="{{ url_for('slots') }}" class="nav-link">🅿️ Parking Slots</a>
+                    <a href="{{ url_for('entry') }}" class="nav-link">🚗 Parked Vehicles</a>
+                    <a href="{{ url_for('history') }}" class="nav-link">📋 Parking History</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" class="nav-link logout">🚪 Logout</a>
+            </nav>
+        </div>
+        
+        <div class="main-content">
+            <div class="content-header">
+                <h2>{% block header %}{% endblock %}</h2>
+            </div>
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

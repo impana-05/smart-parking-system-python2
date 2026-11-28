@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Manager Dashboard - PARKSMART{% endblock %}
+{% block header %}Manager Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🅿️</div>
+            <div class="stat-content">
+                <div class="stat-value">{{ stats.total_slots }}</div>
+                <div class="stat-label">Total Slots</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+                <div class="stat-value">{{ stats.free_slots }}</div>
+                <div class="stat-label">Free Slots</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">❌</div>
+            <div class="stat-content">
+                <div class="stat-value">{{ stats.occupied_slots }}</div>
+                <div class="stat-label">Occupied Slots</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">🚗</div>
+            <div class="stat-content">
+                <div class="stat-value">{{ stats.parked_vehicles }}</div>
+                <div class="stat-label">Parked Vehicles</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">✔️</div>
+            <div class="stat-content">
+                <div class="stat-value">{{ stats.completed_transactions }}</div>
+                <div class="stat-label">Completed Transactions</div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-content">
+                <div class="stat-value">Rs. {{ stats.total_revenue }}</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+        </div>
+    </div>
+    
+    {% if active_parkings %}
+    <div class="recent-section">
+        <h3>Currently Parked Vehicles</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Vehicle Number</th>
+                    <th>Vehicle Type</th>
+                    <th>Slot Number</th>
+                    <th>Entry Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in active_parkings %}
+                <tr>
+                    <td>{{ record['vehicle_number'] }}</td>
+                    <td>{{ record['vehicle_type'].upper() }}</td>
+                    <td>{{ record['slot_number'] }}</td>
+                    <td>{{ record['entry_time'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+    
+    {% if history %}
+    <div class="recent-section">
+        <h3>Parking History</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Vehicle Number</th>
+                    <th>Type</th>
+                    <th>Slot</th>
+                    <th>Entry Time</th>
+                    <th>Exit Time</th>
+                    <th>Duration</th>
+                    <th>Charge</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in history %}
+                <tr>
+                    <td>{{ record['vehicle_number'] }}</td>
+                    <td>{{ record['vehicle_type'].upper() }}</td>
+                    <td>{{ record['slot_number'] }}</td>
+                    <td>{{ record['entry_time'] }}</td>
+                    <td>{{ record['exit_time'] }}</td>
+                    <td>{{ record['duration'] }}</td>
+                    <td>Rs. {{ record['charge'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
