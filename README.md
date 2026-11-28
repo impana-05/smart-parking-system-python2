@@ -168,5 +168,3 @@ Charge = min(100, 20 + (Hours - 1) * 10)
 - Billing calculations use UTC timestamps
 
 ---
-
-**Built with ❤️ for the Python Flask End-Semester Hackathon**
